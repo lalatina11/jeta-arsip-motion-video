@@ -22,6 +22,8 @@ import {
 
 const PAGE_WIDTH = 1440;
 const PAGE_SCALE = 0.9;
+const WINDOW_WIDTH = PAGE_WIDTH * PAGE_SCALE;
+const WINDOW_HEIGHT = 920;
 
 const EDUCATION = ["TK", "SD", "SMP", "SMA/SLTA/SMK", "D3", "S1", "S2", "S3"];
 const JOBS = [
@@ -166,25 +168,34 @@ export const GuestBookScene = () => {
   const cameraY = interpolate(
     frame,
     [0, 60, 100, 130, 170, 210, 250, 340, 390, 450],
-    [0, 0, 80, 140, 220, 300, 360, 420, 454, 454],
+    [0, 0, 100, 120, 240, 360, 480, 560, 678, 678],
     clamp,
   );
 
   return (
     <AbsoluteFill style={{ opacity: sceneOpacity }}>
-      <Background />
-      <AppHeaderBar contentLeft={348} />
+      <Background variant="grid" />
 
-      <AbsoluteFill className="items-center justify-start overflow-hidden">
+      <AbsoluteFill className="items-center justify-center">
         <div
-          className="relative"
-          style={{
-            width: PAGE_WIDTH,
-            transform: `translateY(${-cameraY}px) scale(${PAGE_SCALE})`,
-            transformOrigin: "top center",
-          }}
+          className="app-light relative overflow-hidden rounded-2xl border border-white/10 bg-background shadow-[0_50px_120px_-20px_rgba(0,0,0,0.9)]"
+          style={{ width: WINDOW_WIDTH, height: WINDOW_HEIGHT }}
         >
-          <div className="px-10 pt-40">
+          <div
+            className="relative"
+            style={{
+              width: PAGE_WIDTH,
+              transform: `scale(${PAGE_SCALE})`,
+              transformOrigin: "top left",
+            }}
+          >
+            <AppHeaderBar />
+
+            <div
+              className="relative"
+              style={{ transform: `translateY(${-cameraY}px)` }}
+            >
+              <div className="px-10 pt-40">
             <div className="flex justify-center" style={fadeUp(cardIn, 16)}>
               <Badge
                 variant="secondary"
@@ -378,26 +389,29 @@ export const GuestBookScene = () => {
             </div>
           </div>
 
-          <Cursor
-            x={cursor.x}
-            y={cursor.y}
-            clickFrames={[
-              CLICK.gender,
-              CLICK.education,
-              CLICK.job,
-              CLICK.purpose,
-              CLICK.submit,
-            ]}
-            scale={1.2}
+              <Cursor
+                x={cursor.x}
+                y={cursor.y}
+                clickFrames={[
+                  CLICK.gender,
+                  CLICK.education,
+                  CLICK.job,
+                  CLICK.purpose,
+                  CLICK.submit,
+                ]}
+                scale={1.2}
+              />
+            </div>
+          </div>
+
+          <SuccessToast
+            className="right-6 top-6"
+            progress={toastIn}
+            title="Buku tamu terkirim"
+            description="Terima kasih, data kunjungan Anda telah tersimpan."
           />
         </div>
       </AbsoluteFill>
-
-      <SuccessToast
-        progress={toastIn}
-        title="Buku tamu terkirim"
-        description="Terima kasih, data kunjungan Anda telah tersimpan."
-      />
     </AbsoluteFill>
   );
 };

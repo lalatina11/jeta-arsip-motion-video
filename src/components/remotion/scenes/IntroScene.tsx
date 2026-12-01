@@ -2,7 +2,6 @@ import { ClipboardList, Star } from "lucide-react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { AppHeaderBar } from "../shared/AppHeaderBar";
 import { Background } from "../shared/Background";
 import { BrandLockup } from "../shared/Brand";
 import { clamp, fadeUp, useEnter, useSceneOpacity } from "../shared/animations";
@@ -22,8 +21,6 @@ export const IntroScene = () => {
   return (
     <AbsoluteFill style={{ opacity: sceneOpacity }}>
       <Background />
-      <AppHeaderBar />
-
       <AbsoluteFill className="items-center justify-center pt-20">
         <div
           className="flex flex-col items-center"
@@ -34,6 +31,7 @@ export const IntroScene = () => {
         >
           <BrandLockup
             centered
+            framed
             markSize={150}
             titleClassName="text-[112px] leading-none"
             subtitleClassName="mt-6 text-2xl tracking-[0.4em]"
@@ -53,7 +51,7 @@ export const IntroScene = () => {
             <div style={fadeUp(guestBadgeIn, 24)}>
               <Badge
                 variant="secondary"
-                className="h-14 gap-2 rounded-full px-7 text-lg font-medium text-secondary-foreground"
+                className="h-14 gap-2 rounded-full border-white/10 bg-secondary px-7 text-lg font-medium text-secondary-foreground"
               >
                 <ClipboardList className="size-5 text-primary" />
                 Buku Tamu Digital
@@ -62,7 +60,7 @@ export const IntroScene = () => {
             <div style={fadeUp(surveyBadgeIn, 24)}>
               <Badge
                 variant="outline"
-                className="h-14 gap-2 rounded-full border-border bg-card px-7 text-lg font-medium text-foreground"
+                className="h-14 gap-2 rounded-full border-white/15 bg-card px-7 text-lg font-medium text-foreground"
               >
                 <Star className="size-5 text-primary" />
                 Survei Layanan

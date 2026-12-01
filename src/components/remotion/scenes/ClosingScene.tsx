@@ -113,7 +113,7 @@ export const ClosingScene = () => {
 
       <AbsoluteFill style={{ transform: `scale(${zoom})` }}>
         <div
-          className="absolute left-24 top-44"
+          className="app-light absolute left-24 top-44"
           style={{
             opacity: leftIn * 0.95,
             transform: `translateX(${(1 - leftIn) * -90}px) translateY(${float}px) rotate(-5deg)`,
@@ -123,7 +123,7 @@ export const ClosingScene = () => {
         </div>
 
         <div
-          className="absolute right-24 top-52"
+          className="app-light absolute right-24 top-52"
           style={{
             opacity: rightIn * 0.95,
             transform: `translateX(${(1 - rightIn) * 90}px) translateY(${-float}px) rotate(5deg)`,
@@ -142,6 +142,7 @@ export const ClosingScene = () => {
           >
             <BrandLockup
               centered
+              framed
               markSize={132}
               titleClassName="text-8xl leading-none"
               subtitleClassName="mt-5 text-xl tracking-[0.38em]"

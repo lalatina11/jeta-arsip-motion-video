@@ -23,7 +23,7 @@ const PaperCard = ({
 }) => {
   return (
     <div
-      className={`absolute w-72 rounded-2xl border border-border bg-card p-6 shadow-xl ${className}`}
+      className={`app-light absolute w-72 rounded-2xl border border-border bg-card p-6 shadow-2xl shadow-black/50 ${className}`}
       style={{
         opacity,
         transform: `rotate(${rotate}deg) translateY(${drift}px)`,
@@ -100,6 +100,7 @@ export const HookScene = () => {
 
           <BrandLockup
             centered
+            framed
             markSize={150}
             titleClassName="text-[116px] leading-none"
             subtitleClassName="mt-5 text-2xl tracking-[0.42em]"

@@ -48,6 +48,8 @@ export const JetaArsip = () => {
         <ClosingScene />
         <Audio src={staticFile("audio/vo-5.mp3")} />
       </Sequence>
+
+      <Audio src={staticFile("audio/bgm.mp3")} volume={0.09} />
     </AbsoluteFill>
   );
 };

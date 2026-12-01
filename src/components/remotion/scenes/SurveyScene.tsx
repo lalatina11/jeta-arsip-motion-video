@@ -19,7 +19,9 @@ import {
 } from "../shared/animations";
 
 const PAGE_WIDTH = 1440;
-const PAGE_SCALE = 0.82;
+const PAGE_SCALE = 0.9;
+const WINDOW_WIDTH = PAGE_WIDTH * PAGE_SCALE;
+const WINDOW_HEIGHT = 920;
 
 const QUESTIONS: { number: number; text: string; options: string[] }[] = [
   {
@@ -134,7 +136,6 @@ export const SurveyScene = () => {
   const contentIn = useEnter(0);
   const toastIn = useEnter(SUBMIT_FRAME + 8);
 
-  const slide = interpolate(frame, [0, 22], [280, 0], clamp);
   const name = typeText("Rizky Pratama", frame, 45, 85);
 
   const cursor = useCursorPath([
@@ -185,26 +186,35 @@ export const SurveyScene = () => {
 
   const cameraY = interpolate(
     frame,
-    [0, 60, 100, 130, 160, 190, 220, 250, 280, 310, 380, 450],
-    [0, 0, 80, 150, 230, 310, 380, 450, 520, 611, 611, 611],
+    [0, 60, 100, 130, 160, 190, 220, 250, 280, 310, 340, 390, 450],
+    [0, 0, 120, 240, 360, 480, 600, 720, 840, 960, 1020, 1065, 1065],
     clamp,
   );
 
   return (
     <AbsoluteFill style={{ opacity: sceneOpacity }}>
-      <Background />
-      <AppHeaderBar contentLeft={402} />
+      <Background variant="grid" />
 
-      <AbsoluteFill className="items-center justify-start overflow-hidden">
+      <AbsoluteFill className="items-center justify-center">
         <div
-          className="relative"
-          style={{
-            width: PAGE_WIDTH,
-            transform: `translateX(${slide}px) translateY(${-cameraY}px) scale(${PAGE_SCALE})`,
-            transformOrigin: "top center",
-          }}
+          className="app-light relative overflow-hidden rounded-2xl border border-white/10 bg-background shadow-[0_50px_120px_-20px_rgba(0,0,0,0.9)]"
+          style={{ width: WINDOW_WIDTH, height: WINDOW_HEIGHT }}
         >
-          <div className="px-10 pt-40">
+          <div
+            className="relative"
+            style={{
+              width: PAGE_WIDTH,
+              transform: `scale(${PAGE_SCALE})`,
+              transformOrigin: "top left",
+            }}
+          >
+            <AppHeaderBar />
+
+            <div
+              className="relative"
+              style={{ transform: `translateY(${-cameraY}px)` }}
+            >
+              <div className="px-10 pt-40">
             <div className="flex justify-center" style={fadeUp(contentIn, 16)}>
               <Badge
                 variant="secondary"
@@ -320,20 +330,23 @@ export const SurveyScene = () => {
             </div>
           </div>
 
-          <Cursor
-            x={cursor.x}
-            y={cursor.y}
-            clickFrames={[...CLICK_FRAMES, SUBMIT_FRAME]}
-            scale={1.2}
+              <Cursor
+                x={cursor.x}
+                y={cursor.y}
+                clickFrames={[...CLICK_FRAMES, SUBMIT_FRAME]}
+                scale={1.2}
+              />
+            </div>
+          </div>
+
+          <SuccessToast
+            className="right-6 top-6"
+            progress={toastIn}
+            title="Survei terkirim"
+            description="Masukan Anda membantu kami meningkatkan layanan."
           />
         </div>
       </AbsoluteFill>
-
-      <SuccessToast
-        progress={toastIn}
-        title="Survei terkirim"
-        description="Masukan Anda membantu kami meningkatkan layanan."
-      />
     </AbsoluteFill>
   );
 };
