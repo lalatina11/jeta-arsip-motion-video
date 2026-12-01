@@ -1,22 +1,39 @@
-:root {
-  --background: oklch(0.147 0.004 49.25);
-  --foreground: oklch(0.985 0.001 106.423);
-  --card: oklch(0.216 0.006 56.043);
-  --card-foreground: oklch(0.985 0.001 106.423);
-  --primary: oklch(0.443 0.11 240.79);
-  --primary-foreground: oklch(0.977 0.013 236.62);
-  --secondary: oklch(0.274 0.006 286.033);
-  --muted: oklch(0.268 0.007 34.298);
-  --muted-foreground: oklch(0.709 0.01 56.259);
-  --border: oklch(1 0 0 / 10%);
-  --ring: oklch(0.553 0.013 58.071);
-  --radius: 0.625rem;
+/*
+ * Remotion-only reset and video theme. Imported by src/App.tsx, but the rules
+ * are scoped to `.remotion-video` so the Vite app keeps its normal UI styles.
+ */
+.remotion-video,
+.remotion-video * {
+  transition: none !important;
+  animation: none !important;
 }
 
-* {
-  box-sizing: border-box;
+.remotion-video {
+  /* Light Shadcn tokens, aligned with the app screenshots. */
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.52 0.22 264);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.52 0.22 264);
+
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-body {
-  margin: 0;
+.remotion-video ::-webkit-scrollbar {
+  display: none;
 }

@@ -37,6 +37,7 @@
   "devDependencies": {
     "@babel/core": "^7.29.13",
     "@eslint/js": "^10.0.1",
+    "@remotion/tailwind-v4": "^4.0.548",
     "@rolldown/plugin-babel": "^0.3.1",
     "@types/babel__core": "^7.20.5",
     "@types/node": "^26.6.11",

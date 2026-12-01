@@ -1,5 +1,6 @@
 import { registerRoot } from "remotion";
 import { RemotionRoot } from "@/components/remotion/Root";
+import "@/assets/css/shadcn.css";
 import "@/components/remotion/theme.css";
 
 // Remotion entry point: `bun run render` loads this file.

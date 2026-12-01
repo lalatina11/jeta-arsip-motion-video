@@ -12,7 +12,11 @@ Project instructions for AI coding agents working in this repository.
 
 ## Notes
 
-- Remotion entry point: `src/App.tsx`; compositions are registered in `src/components/remotion/Root.tsx` (current composition: `JetaArsip`). Scene components live in `src/components/remotion/`.
+- Remotion entry point: `src/App.tsx`; compositions are registered in `src/components/remotion/Root.tsx` (current composition: `JetaArsip`, 1920x1080, 30fps, 1650 frames / 55s). Scene components live in `src/components/remotion/scenes/`, shared pieces in `src/components/remotion/shared/`, and timings in `src/components/remotion/timeline.ts`.
 - `bun run render` runs `remotion render src/App.tsx JetaArsip out/jeta-arsip.mp4`.
 - Use `bun run studio` to preview compositions in Remotion Studio.
-- Remotion styling uses the Shadcn dark tokens declared in `src/components/remotion/theme.css`; keep new scenes consistent with them.
+- Tailwind v4 + Shadcn UI are enabled in Remotion through `@remotion/tailwind-v4` (see `remotion.config.ts`). The entry imports `src/assets/css/shadcn.css` for the Shadcn tokens and `src/components/remotion/theme.css` for a Remotion-scoped light-theme override plus reset (CSS transitions/animations are disabled inside the video).
+- The app screenshots in `src/assets/screenshot/` are the visual source of truth: light theme, royal blue primary (`#1447e6`), Banyumas emblem, and the exact guest book/survey copy and options. Keep the video aligned with them.
+- Follow `PRD.md` for the storyboard and design constraints. All motion must be frame-driven with `useCurrentFrame()`, `interpolate()`, and `spring()`.
+- Voice over exists: `public/audio/vo-1.mp3` … `vo-5.mp3` (Indonesian female, Edge TTS `id-ID-GadisNeural`), wired per scene in `src/components/remotion/JetaArsip.tsx`. BGM is still missing; add it under `public/audio/` and mix it under the VO before final delivery.
+- The Banyumas emblem is `public/images/logo-banyumas.png` (downscaled from Wikimedia Commons) and is rendered through `shared/Brand.tsx`.
